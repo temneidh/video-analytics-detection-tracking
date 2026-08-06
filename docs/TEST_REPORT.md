@@ -2,7 +2,7 @@
 
 ## Local Environment
 
-- Python runtime: Codex bundled Python
+- Python runtime: Python 3 virtual environment
 - Core detector: OpenCV hybrid fallback
 - Optional detector: Ultralytics YOLO with `yolo11n.pt`
 - Optional tracker: ByteTrack through Ultralytics
@@ -100,4 +100,4 @@ Verified video result:
 
 ## Interpretation
 
-The OpenCV path is a CPU-safe fallback and intentionally not presented as a strong detector. The portfolio value is the full video analytics pipeline: YOLO/ByteTrack integration, event logs, dwell time, line crossing, edge-case flags, COCO/MOT exports, and measurable evaluation on a controlled local benchmark.
+The OpenCV path is a CPU-safe fallback and intentionally not presented as a strong detector. The main value is the full video analytics pipeline: YOLO/ByteTrack integration, event logs, dwell time, line crossing, edge-case flags, COCO/MOT exports, and measurable evaluation on a controlled local benchmark.

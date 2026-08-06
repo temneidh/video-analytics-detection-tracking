@@ -79,7 +79,7 @@ Still requires real tracking labels:
 
 ## 7. Web Demo
 
-The Flask app is a portfolio dashboard for:
+The Flask app is a local dashboard for:
 
 - Uploading input.
 - Selecting detector/tracker.

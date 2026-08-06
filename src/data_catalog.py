@@ -47,7 +47,7 @@ DATASET_CATALOG = [
         annotation_format="BDD JSON, convertible to COCO/MOT",
         source_url="https://www.bdd100k.com/",
         local_subdir="bdd100k",
-        notes="Best fit for vehicle/person video analytics; large enough for real portfolio evaluation.",
+        notes="Best fit for vehicle/person video analytics; large enough for real external evaluation.",
     ),
     DatasetCard(
         name="UA-DETRAC",

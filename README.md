@@ -6,7 +6,7 @@ A local computer vision project for detecting people/vehicles/objects in video, 
 
 ## Project Status
 
-- Portfolio-ready student project with detector/tracker pipeline, benchmark scenes, event analytics, export formats, tests, docs, and Flask dashboard.
+- Complete local project with detector/tracker pipeline, benchmark scenes, event analytics, export formats, tests, docs, and Flask dashboard.
 - Uses pretrained YOLO for the deep-learning detector path and OpenCV fallback for CPU-only reproducibility.
 - The repo does not commit YOLO weight files; they are downloaded/loaded locally as runtime artifacts.
 
@@ -23,7 +23,7 @@ Input video/image
 -> web dashboard
 ```
 
-It runs without API keys. The default OpenCV benchmark mode runs on CPU. YOLO/ByteTrack can be enabled with `requirements-yolo.txt`; this machine has been verified with `yolo11n.pt` on CPU.
+It runs without API keys. The default OpenCV benchmark mode runs on CPU. YOLO/ByteTrack can be enabled with `requirements-yolo.txt`; the YOLO path has been verified with `yolo11n.pt` on CPU.
 
 ## Data
 
@@ -175,12 +175,12 @@ project_2_video_analytics/
 - ByteTrack requires YOLO through `ultralytics` and `lap`.
 - Synthetic benchmark metrics are not a substitute for MOT/BDD/UA-DETRAC real-world benchmark scores.
 - OpenCV fallback has lower precision because it intentionally uses simple contour/motion heuristics.
-- Long videos are processed synchronously; async jobs would be the next production step.
+- Long videos are processed synchronously; async processing would be the next production step.
 
 ## Roadmap
 
 - Add converters for BDD100K JSON and MOT17 ground truth.
 - Add evaluation script for mAP@0.5, precision, recall, MOTA-style tracking errors, and ID switches.
 - Add ROI polygon counting and dwell-zone analytics.
-- Add Streamlit/FastAPI variant for async long-video jobs.
+- Add Streamlit/FastAPI variant for async long-video processing.
 - Add Docker packaging after the local workflow is stable.
