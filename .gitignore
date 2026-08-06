@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+*.log
+*.pid
+uploads/
+outputs/runs/
+outputs/annotated_video.mp4
+outputs/events.csv
+outputs/test_eval_tmp/
+outputs/*.jpg
+outputs/chrome_profile*/
+outputs/edge_profile*/
+outputs/server.*
+outputs/*.png
+yolo*.pt

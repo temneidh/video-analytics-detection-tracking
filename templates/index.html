@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Real-Time Video Analytics</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <section class="topbar">
+      <div>
+        <p class="eyebrow">Detection + Tracking + Event Analytics</p>
+        <h1>Real-Time Video Analytics</h1>
+      </div>
+      <a class="ghost-link" href="{{ url_for('health') }}">Health</a>
+    </section>
+
+    {% if error %}
+    <div class="alert">{{ error }}</div>
+    {% endif %}
+
+    <section class="metrics-strip">
+      <div><span>Detector</span><strong>YOLO or OpenCV</strong></div>
+      <div><span>Tracker</span><strong>ByteTrack or Centroid</strong></div>
+      <div><span>Events</span><strong>Line + dwell + edge</strong></div>
+      <div><span>Artifacts</span><strong>COCO + MOT + CSV</strong></div>
+    </section>
+
+    <section class="workspace">
+      <form class="panel upload-panel" action="{{ url_for('analyze_upload') }}" method="post" enctype="multipart/form-data">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Input media</p>
+            <h2>Upload video or frame</h2>
+          </div>
+          <span class="status-pill">mp4 / jpg / png</span>
+        </div>
+
+        <label class="dropzone" for="media">
+          <input id="media" name="media" type="file" accept="video/*,image/*" required>
+          <span class="drop-title">Upload input video or image</span>
+          <span class="drop-meta" id="file-name">Upload input, then run detect + track</span>
+        </label>
+
+        <div class="controls">
+          <label>
+            Detector
+            <select name="detector">
+              <option value="yolo">YOLO pretrained COCO</option>
+              <option value="hybrid" selected>OpenCV hybrid fallback</option>
+              <option value="motion">OpenCV motion</option>
+              <option value="bright">OpenCV color/saliency</option>
+              <option value="edge">OpenCV edge contours</option>
+            </select>
+          </label>
+          <label>
+            Tracker
+            <select name="tracker">
+              <option value="bytetrack">ByteTrack with YOLO</option>
+              <option value="centroid" selected>Centroid fallback</option>
+            </select>
+          </label>
+          <label>
+            YOLO model
+            <input name="yolo_model" value="yolo11n.pt">
+          </label>
+          <label>
+            YOLO confidence
+            <input name="yolo_conf" type="number" min="0.01" max="0.95" step="0.01" value="0.25">
+          </label>
+          <label>
+            Minimum area
+            <input name="min_area" type="number" min="40" max="20000" step="20" value="280">
+          </label>
+          <label>
+            Line position
+            <input name="line_position" type="range" min="0.1" max="0.9" step="0.05" value="0.5">
+          </label>
+          <label>
+            Max frames
+            <input name="max_frames" type="number" min="1" placeholder="Optional">
+          </label>
+        </div>
+
+        <button class="primary-btn" type="submit">Run analytics pipeline</button>
+      </form>
+
+      <aside class="panel sample-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Local benchmark</p>
+            <h2>Generate sample scene</h2>
+          </div>
+          <span class="status-pill warm">Runnable now</span>
+        </div>
+        <p class="body-copy">Generate deterministic clips with frame-level ground truth for checking detection, tracking IDs, line crossing, dwell time, CSV/MOT/COCO export, and edge-case analysis.</p>
+        <div class="sample-actions">
+          {% for scene, label in {
+            "traffic_crossing": "Traffic crossing",
+            "dwell_and_edge_cases": "Dwell + edge cases",
+            "occlusion_and_counting": "Occlusion counting"
+          }.items() %}
+          <form action="{{ url_for('run_sample') }}" method="post">
+            <input type="hidden" name="detector" value="hybrid">
+            <input type="hidden" name="tracker" value="centroid">
+            <input type="hidden" name="min_area" value="240">
+            <input type="hidden" name="line_position" value="0.5">
+            <input type="hidden" name="scene" value="{{ scene }}">
+            <button class="secondary-btn" type="submit">{{ label }}</button>
+          </form>
+          {% endfor %}
+        </div>
+      </aside>
+    </section>
+
+    <section class="data-section">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">Dataset plan</p>
+          <h2>Real data sources</h2>
+        </div>
+        <span class="status-pill">Local videos: {{ data_inventory.totals.videos }} | images: {{ data_inventory.totals.images }}</span>
+      </div>
+      <div class="dataset-grid">
+        {% for item in data_catalog %}
+        <a class="dataset-card" href="{{ item.source_url }}">
+          <span>{{ item.task }}</span>
+          <strong>{{ item.name }}</strong>
+          <small>{{ item.scale }}</small>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="history">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">Runs</p>
+          <h2>Recent analysis</h2>
+        </div>
+      </div>
+      {% if recent_runs %}
+      <div class="run-grid">
+        {% for run in recent_runs %}
+        <a class="run-card" href="{{ url_for('run_detail', run_id=run.run_id) }}">
+          <span>{{ run.media_type|title }} | {{ run.detector_runtime }}</span>
+          <strong>{{ run.unique_tracks }} tracks</strong>
+          <small>{{ run.events }} events | {{ run.tracker_runtime }}</small>
+        </a>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="muted">No runs yet.</p>
+      {% endif %}
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

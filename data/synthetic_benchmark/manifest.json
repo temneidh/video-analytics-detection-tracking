@@ -1,0 +1,38 @@
+{
+  "dataset": "synthetic_video_analytics_benchmark",
+  "scenes": [
+    {
+      "scene": "traffic_crossing",
+      "video": "C:\\Users\\Admin\\Desktop\\CV xin viec\\project_2_video_analytics\\data\\synthetic_benchmark\\traffic_crossing.mp4",
+      "ground_truth": "C:\\Users\\Admin\\Desktop\\CV xin viec\\project_2_video_analytics\\data\\synthetic_benchmark\\traffic_crossing_gt.csv",
+      "preview": "C:\\Users\\Admin\\Desktop\\CV xin viec\\project_2_video_analytics\\data\\synthetic_benchmark\\traffic_crossing_preview.jpg",
+      "frames": 160,
+      "fps": 20.0,
+      "width": 960,
+      "height": 540,
+      "objects": 621
+    },
+    {
+      "scene": "dwell_and_edge_cases",
+      "video": "C:\\Users\\Admin\\Desktop\\CV xin viec\\project_2_video_analytics\\data\\synthetic_benchmark\\dwell_and_edge_cases.mp4",
+      "ground_truth": "C:\\Users\\Admin\\Desktop\\CV xin viec\\project_2_video_analytics\\data\\synthetic_benchmark\\dwell_and_edge_cases_gt.csv",
+      "preview": "C:\\Users\\Admin\\Desktop\\CV xin viec\\project_2_video_analytics\\data\\synthetic_benchmark\\dwell_and_edge_cases_preview.jpg",
+      "frames": 160,
+      "fps": 20.0,
+      "width": 960,
+      "height": 540,
+      "objects": 480
+    },
+    {
+      "scene": "occlusion_and_counting",
+      "video": "C:\\Users\\Admin\\Desktop\\CV xin viec\\project_2_video_analytics\\data\\synthetic_benchmark\\occlusion_and_counting.mp4",
+      "ground_truth": "C:\\Users\\Admin\\Desktop\\CV xin viec\\project_2_video_analytics\\data\\synthetic_benchmark\\occlusion_and_counting_gt.csv",
+      "preview": "C:\\Users\\Admin\\Desktop\\CV xin viec\\project_2_video_analytics\\data\\synthetic_benchmark\\occlusion_and_counting_preview.jpg",
+      "frames": 160,
+      "fps": 20.0,
+      "width": 960,
+      "height": 540,
+      "objects": 640
+    }
+  ]
+}

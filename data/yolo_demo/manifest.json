@@ -1,0 +1,6 @@
+{
+  "source": "C:\\Users\\Admin\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\Lib\\site-packages\\ultralytics\\assets\\bus.jpg",
+  "image": "C:\\Users\\Admin\\Desktop\\CV xin viec\\project_2_video_analytics\\data\\yolo_demo\\bus.jpg",
+  "video": "C:\\Users\\Admin\\Desktop\\CV xin viec\\project_2_video_analytics\\data\\yolo_demo\\urban_bus_pan.mp4",
+  "note": "Demo asset derived from Ultralytics bundled bus.jpg for local YOLO/ByteTrack smoke testing."
+}

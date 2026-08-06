@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run {{ summary.run_id }} | Real-Time Video Analytics</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <section class="topbar">
+      <div>
+        <p class="eyebrow">Run {{ summary.run_id }}</p>
+        <h1>{{ summary.media_type|title }} Analytics Report</h1>
+      </div>
+      <a class="ghost-link" href="{{ url_for('index') }}">New run</a>
+    </section>
+
+    {% if summary.warnings %}
+    <div class="alert">
+      {% for warning in summary.warnings %}
+      <div>{{ warning }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <section class="result-layout">
+      <div class="viewer">
+        {% if summary.media_type == "video" %}
+          {% set video_rel = output_rel(summary.files.annotated_video) %}
+          {% if video_rel %}<video controls src="{{ url_for('output_file', path=video_rel) }}"></video>{% endif %}
+        {% else %}
+          {% set image_rel = output_rel(summary.files.annotated_image) %}
+          {% if image_rel %}<img src="{{ url_for('output_file', path=image_rel) }}" alt="Annotated detection result">{% endif %}
+        {% endif %}
+      </div>
+
+      <aside class="panel result-panel">
+        <p class="eyebrow">Pipeline summary</p>
+        <div class="stat-list">
+          <div><span>Tracks</span><strong>{{ summary.unique_tracks }}</strong></div>
+          <div><span>Detections</span><strong>{{ summary.total_detections }}</strong></div>
+          <div><span>Events</span><strong>{{ summary.events }}</strong></div>
+          <div><span>Detector</span><strong>{{ summary.detector_runtime }}</strong></div>
+          <div><span>Tracker</span><strong>{{ summary.tracker_runtime }}</strong></div>
+          {% if summary.processing_fps %}<div><span>FPS</span><strong>{{ summary.processing_fps }}</strong></div>{% endif %}
+          {% if summary.duration_sec %}<div><span>Duration</span><strong>{{ summary.duration_sec }}s</strong></div>{% endif %}
+        </div>
+      </aside>
+    </section>
+
+    <section class="analysis-grid">
+      {% if summary.evaluation %}
+      <div class="panel">
+        <div class="panel-head"><div><p class="eyebrow">Ground-truth evaluation</p><h2>Detection quality</h2></div></div>
+        <div class="event-list">
+          <div><span>Precision</span><strong>{{ summary.evaluation.precision }}</strong></div>
+          <div><span>Recall</span><strong>{{ summary.evaluation.recall }}</strong></div>
+          <div><span>F1</span><strong>{{ summary.evaluation.f1 }}</strong></div>
+          <div><span>AP@0.5</span><strong>{{ summary.evaluation.ap50 }}</strong></div>
+          <div><span>Count error/frame</span><strong>{{ summary.evaluation.mean_absolute_count_error }}</strong></div>
+          <div><span>GT objects</span><strong>{{ summary.evaluation.ground_truth_objects }}</strong></div>
+        </div>
+      </div>
+      {% endif %}
+
+      {% if summary.media_type == "video" and summary.files.heatmap %}
+      {% set heatmap_rel = output_rel(summary.files.heatmap) %}
+      <div class="panel">
+        <div class="panel-head"><div><p class="eyebrow">Movement density</p><h2>Track heatmap</h2></div></div>
+        {% if heatmap_rel %}<img class="heatmap" src="{{ url_for('output_file', path=heatmap_rel) }}" alt="Movement heatmap">{% endif %}
+      </div>
+      {% endif %}
+
+      <div class="panel">
+        <div class="panel-head"><div><p class="eyebrow">Event analytics</p><h2>Line crossing and anomalies</h2></div></div>
+        {% if summary.direction_counts %}
+        <div class="direction-grid">
+          <div><span>Left to right</span><strong>{{ summary.direction_counts.left_to_right }}</strong></div>
+          <div><span>Right to left</span><strong>{{ summary.direction_counts.right_to_left }}</strong></div>
+        </div>
+        {% endif %}
+        {% if summary.event_counts %}
+        <div class="event-list">
+          {% for key, value in summary.event_counts.items() %}
+          <div><span>{{ key }}</span><strong>{{ value }}</strong></div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="muted">No temporal events for this run.</p>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="panel downloads-panel">
+      <div class="panel-head">
+        <div><p class="eyebrow">Exports</p><h2>Analysis artifacts</h2></div>
+      </div>
+      <div class="downloads">
+        {% for key, label in {
+          "detections_csv": "Detections CSV",
+          "events_csv": "Events CSV",
+          "track_summary_csv": "Track dwell CSV",
+          "metrics_json": "Metrics JSON",
+          "annotations_coco": "COCO annotation draft",
+          "tracks_mot": "MOT tracking txt",
+          "evaluation_json": "Evaluation JSON",
+          "evaluation_report": "Evaluation report",
+          "summary_json": "Run summary JSON",
+          "annotated_video": "Annotated video",
+          "annotated_image": "Annotated image"
+        }.items() %}
+          {% if summary.files.get(key) %}
+            <a href="{{ url_for('download_file', run_id=summary.run_id, name=key) }}">{{ label }}</a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="panel raw-panel">
+      <details>
+        <summary>Raw run manifest</summary>
+        <pre>{{ summary|tojson(indent=2) }}</pre>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
