@@ -7,8 +7,7 @@ The repository includes a generated synthetic benchmark so the demo runs locally
 Generate three deterministic scenes:
 
 ```powershell
-$py="C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"
-& $py scripts\generate_synthetic_benchmark.py --frames 160
+python scripts\generate_synthetic_benchmark.py --frames 160
 ```
 
 Outputs:
@@ -42,9 +41,8 @@ This benchmark is intentionally not a replacement for MOT/BDD/UA-DETRAC, but it 
 ## Local Evaluation
 
 ```powershell
-$py="C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"
-& $py scripts\run_pipeline.py data\synthetic_benchmark\traffic_crossing.mp4 --detector hybrid --tracker centroid --run-name traffic_eval
-& $py scripts\evaluate_against_gt.py outputs\runs\traffic_eval\detections.csv data\synthetic_benchmark\traffic_crossing_gt.csv --out-json outputs\runs\traffic_eval\evaluation.json --out-md outputs\runs\traffic_eval\evaluation_report.md
+python scripts\run_pipeline.py data\synthetic_benchmark\traffic_crossing.mp4 --detector hybrid --tracker centroid --run-name traffic_eval
+python scripts\evaluate_against_gt.py outputs\runs\traffic_eval\detections.csv data\synthetic_benchmark\traffic_crossing_gt.csv --out-json outputs\runs\traffic_eval\evaluation.json --out-md outputs\runs\traffic_eval\evaluation_report.md
 ```
 
 ## Local Inventory
@@ -52,8 +50,7 @@ $py="C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\pyt
 Run:
 
 ```powershell
-$py="C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"
-& $py scripts\inspect_data.py
+python scripts\inspect_data.py
 ```
 
 The script reports whether benchmark folders exist and counts videos/images/annotation files.

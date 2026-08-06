@@ -13,8 +13,7 @@
 Command:
 
 ```powershell
-$py="C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"
-& $py -m unittest discover -s tests
+python -m unittest discover -s tests
 ```
 
 Result: **3/3 passed**
@@ -30,7 +29,7 @@ Covered:
 Command:
 
 ```powershell
-& $py smoke_test.py
+python smoke_test.py
 ```
 
 Result: **passed**
@@ -62,9 +61,9 @@ Smoke evaluation snapshot:
 Command:
 
 ```powershell
-& $py scripts\generate_synthetic_benchmark.py --frames 160
-& $py scripts\run_pipeline.py data\synthetic_benchmark\traffic_crossing.mp4 --detector hybrid --tracker centroid --min-area 220 --run-name traffic_eval
-& $py scripts\evaluate_against_gt.py outputs\runs\traffic_eval\detections.csv data\synthetic_benchmark\traffic_crossing_gt.csv --out-json outputs\runs\traffic_eval\evaluation.json --out-md outputs\runs\traffic_eval\evaluation_report.md
+python scripts\generate_synthetic_benchmark.py --frames 160
+python scripts\run_pipeline.py data\synthetic_benchmark\traffic_crossing.mp4 --detector hybrid --tracker centroid --min-area 220 --run-name traffic_eval
+python scripts\evaluate_against_gt.py outputs\runs\traffic_eval\detections.csv data\synthetic_benchmark\traffic_crossing_gt.csv --out-json outputs\runs\traffic_eval\evaluation.json --out-md outputs\runs\traffic_eval\evaluation_report.md
 ```
 
 Result:
@@ -83,10 +82,10 @@ Result:
 Commands:
 
 ```powershell
-& $py -m pip install -r requirements-yolo.txt
-& $py scripts\prepare_yolo_demo_asset.py
-& $py scripts\run_pipeline.py data\yolo_demo\bus.jpg --detector yolo --yolo-model yolo11n.pt --run-name yolo_bus_image
-& $py scripts\run_pipeline.py data\yolo_demo\urban_bus_pan.mp4 --detector yolo --tracker bytetrack --yolo-model yolo11n.pt --yolo-conf 0.25 --max-frames 60 --run-name yolo_bytetrack_bus
+python -m pip install -r requirements-yolo.txt
+python scripts\prepare_yolo_demo_asset.py
+python scripts\run_pipeline.py data\yolo_demo\bus.jpg --detector yolo --yolo-model yolo11n.pt --run-name yolo_bus_image
+python scripts\run_pipeline.py data\yolo_demo\urban_bus_pan.mp4 --detector yolo --tracker bytetrack --yolo-model yolo11n.pt --yolo-conf 0.25 --max-frames 60 --run-name yolo_bytetrack_bus
 ```
 
 Verified video result:

@@ -50,9 +50,9 @@ def main() -> None:
     shutil.copy2(bus, image_out)
     create_pan_video(image_out, video_out)
     manifest = {
-        "source": str(bus),
-        "image": str(image_out),
-        "video": str(video_out),
+        "source": "ultralytics.assets/bus.jpg",
+        "image": str(image_out.relative_to(ROOT)).replace("\\", "/"),
+        "video": str(video_out.relative_to(ROOT)).replace("\\", "/"),
         "note": "Demo asset derived from Ultralytics bundled bus.jpg for local YOLO/ByteTrack smoke testing.",
     }
     manifest_path = DATA_DIR / "manifest.json"

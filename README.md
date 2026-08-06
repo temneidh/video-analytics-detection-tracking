@@ -46,8 +46,7 @@ Real benchmark datasets can still be downloaded separately for stronger external
 Check local data inventory:
 
 ```powershell
-$py="C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"
-& $py scripts\inspect_data.py
+python scripts\inspect_data.py
 ```
 
 ## Annotation And Export
@@ -66,12 +65,15 @@ Precision, recall, F1, AP@0.5, and count error are available on the included syn
 ## Quick Start
 
 ```powershell
-cd "C:\Users\Admin\Desktop\CV xin viec\project_2_video_analytics"
-$py="C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"
-& $py -m pip install -r requirements.txt
-& $py scripts\generate_synthetic_benchmark.py --frames 160
-& $py smoke_test.py
-$env:PORT=8042; & $py app.py
+git clone https://github.com/temneidh/video-analytics-detection-tracking.git
+cd video-analytics-detection-tracking
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python scripts\generate_synthetic_benchmark.py --frames 160
+python smoke_test.py
+$env:PORT=8042
+python app.py
 ```
 
 Open:
@@ -83,10 +85,10 @@ http://127.0.0.1:8042
 ## Optional YOLO + ByteTrack
 
 ```powershell
-& $py -m pip install -r requirements-yolo.txt
-& $py scripts\prepare_yolo_demo_asset.py
-& $py scripts\run_pipeline.py data\yolo_demo\bus.jpg --detector yolo --yolo-model yolo11n.pt --run-name yolo_bus_image
-& $py scripts\run_pipeline.py data\sample_traffic.mp4 --detector yolo --tracker bytetrack --yolo-model yolo11n.pt
+python -m pip install -r requirements-yolo.txt
+python scripts\prepare_yolo_demo_asset.py
+python scripts\run_pipeline.py data\yolo_demo\bus.jpg --detector yolo --yolo-model yolo11n.pt --run-name yolo_bus_image
+python scripts\run_pipeline.py data\sample_traffic.mp4 --detector yolo --tracker bytetrack --yolo-model yolo11n.pt
 ```
 
 If `ultralytics` is not installed, the web app clearly falls back to OpenCV hybrid detection instead of falsely reporting YOLO.
@@ -105,15 +107,15 @@ Verified local YOLO/ByteTrack run on CPU:
 ## Command-Line Pipeline
 
 ```powershell
-& $py scripts\run_pipeline.py data\sample_traffic.mp4 --detector hybrid --tracker centroid --run-name demo_video
-& $py scripts\run_pipeline.py data\sample_frame.jpg --detector hybrid --run-name demo_image
+python scripts\run_pipeline.py data\sample_traffic.mp4 --detector hybrid --tracker centroid --run-name demo_video
+python scripts\run_pipeline.py data\sample_frame.jpg --detector hybrid --run-name demo_image
 ```
 
 Run benchmark evaluation:
 
 ```powershell
-& $py scripts\run_pipeline.py data\synthetic_benchmark\traffic_crossing.mp4 --detector hybrid --tracker centroid --min-area 220 --run-name traffic_eval
-& $py scripts\evaluate_against_gt.py outputs\runs\traffic_eval\detections.csv data\synthetic_benchmark\traffic_crossing_gt.csv --out-json outputs\runs\traffic_eval\evaluation.json --out-md outputs\runs\traffic_eval\evaluation_report.md
+python scripts\run_pipeline.py data\synthetic_benchmark\traffic_crossing.mp4 --detector hybrid --tracker centroid --min-area 220 --run-name traffic_eval
+python scripts\evaluate_against_gt.py outputs\runs\traffic_eval\detections.csv data\synthetic_benchmark\traffic_crossing_gt.csv --out-json outputs\runs\traffic_eval\evaluation.json --out-md outputs\runs\traffic_eval\evaluation_report.md
 ```
 
 ## Web App

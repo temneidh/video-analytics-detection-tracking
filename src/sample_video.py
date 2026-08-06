@@ -14,6 +14,10 @@ DATA_DIR = ROOT / "data"
 SYNTHETIC_DIR = DATA_DIR / "synthetic_benchmark"
 
 
+def _repo_path(path: Path) -> str:
+    return str(path.relative_to(ROOT)).replace("\\", "/")
+
+
 @dataclass(frozen=True)
 class SyntheticBox:
     frame: int
@@ -163,9 +167,9 @@ def generate_synthetic_scene(
         writer_csv.writerows(rows)
     return {
         "scene": scene,
-        "video": str(path),
-        "ground_truth": str(gt_path),
-        "preview": str(preview_path),
+        "video": _repo_path(path),
+        "ground_truth": _repo_path(gt_path),
+        "preview": _repo_path(preview_path),
         "frames": frames,
         "fps": fps,
         "width": width,
@@ -182,7 +186,7 @@ def generate_synthetic_benchmark(frames: int = 160) -> dict:
     manifest_path = SYNTHETIC_DIR / "manifest.json"
     with manifest_path.open("w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=2)
-    manifest["manifest"] = str(manifest_path)
+    manifest["manifest"] = _repo_path(manifest_path)
     return manifest
 
 
