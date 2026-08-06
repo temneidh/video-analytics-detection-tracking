@@ -1,7 +1,5 @@
 # Real-Time Video Analytics: Detection + Tracking
 
-Author: Tran Dao Van Tien - GitHub [@temneidh](https://github.com/temneidh)
-
 A local computer vision project for detecting people/vehicles/objects in video, assigning track IDs, and exporting event analytics such as count, dwell time, line crossing, and edge-case alerts.
 
 ## Project Status
@@ -32,7 +30,7 @@ The repository now includes two local data paths:
 - `data/synthetic_benchmark/`: generated video analytics benchmark with three scenes and frame-level ground-truth boxes.
 - `data/yolo_demo/`: real-image YOLO demo asset generated from Ultralytics bundled `bus.jpg`.
 
-Real benchmark datasets can still be downloaded separately for stronger external evaluation:
+External benchmark dataset options:
 
 | Dataset | Why it fits | Scale | Suggested local folder |
 | --- | --- | --- | --- |
@@ -60,7 +58,7 @@ The pipeline writes annotation-style artifacts for every run:
 - `events.csv` - line crossing, stationary object, and partial edge-object events.
 - `metrics.json` - FPS, total detections, unique tracks, event counts.
 
-Precision, recall, F1, AP@0.5, and count error are available on the included synthetic benchmark. MOT/BDD/UA-DETRAC are still recommended for real-world benchmark scores.
+Precision, recall, F1, AP@0.5, and count error are available on the included synthetic benchmark. MOT/BDD/UA-DETRAC provide additional real-world benchmark coverage.
 
 ## Quick Start
 
@@ -173,14 +171,6 @@ project_2_video_analytics/
 
 - OpenCV fallback does not classify object categories.
 - ByteTrack requires YOLO through `ultralytics` and `lap`.
-- Synthetic benchmark metrics are not a substitute for MOT/BDD/UA-DETRAC real-world benchmark scores.
+- Synthetic benchmark metrics cover controlled local scenarios; MOT/BDD/UA-DETRAC cover real-world tracking scenarios.
 - OpenCV fallback has lower precision because it intentionally uses simple contour/motion heuristics.
-- Long videos are processed synchronously; async processing would be the next production step.
-
-## Roadmap
-
-- Add converters for BDD100K JSON and MOT17 ground truth.
-- Add evaluation script for mAP@0.5, precision, recall, MOTA-style tracking errors, and ID switches.
-- Add ROI polygon counting and dwell-zone analytics.
-- Add Streamlit/FastAPI variant for async long-video processing.
-- Add Docker packaging after the local workflow is stable.
+- Long videos are processed synchronously in the current Flask demo.
