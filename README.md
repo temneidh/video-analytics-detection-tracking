@@ -1,6 +1,14 @@
 # Real-Time Video Analytics: Detection + Tracking
 
+Author: Tran Dao Van Tien - GitHub [@temneidh](https://github.com/temneidh)
+
 A local computer vision project for detecting people/vehicles/objects in video, assigning track IDs, and exporting event analytics such as count, dwell time, line crossing, and edge-case alerts.
+
+## Project Status
+
+- Portfolio-ready student project with detector/tracker pipeline, benchmark scenes, event analytics, export formats, tests, docs, and Flask dashboard.
+- Uses pretrained YOLO for the deep-learning detector path and OpenCV fallback for CPU-only reproducibility.
+- The repo does not commit YOLO weight files; they are downloaded/loaded locally as runtime artifacts.
 
 ## Goal
 
